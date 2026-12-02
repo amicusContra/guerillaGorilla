@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% import "macros/subpath.html" as subpath %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+
+{% block content %}
+<article class="page-content">
+  <header class="page-header">
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}
+    <p class="page-desc">{{ page.description }}</p>
+    {% endif %}
+    {% if page.date %}
+    <time datetime="{{ page.date }}">{{ page.date | date(format='%B %e, %Y') }}</time>
+    {% endif %}
+  </header>
+  <div class="content">
+    {{ subpath::links(html=page.content, base=config.base_url) }}
+  </div>
+</article>
+{% endblock content %}
